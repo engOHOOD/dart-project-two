@@ -1,0 +1,37 @@
+[
+    {
+        "courseCode": "IT101",
+        "courseName": "Introduction to Information Technology",
+        "courseCredit": 3
+    },
+    {
+        "courseCode": "CS202",
+        "courseName": "Data Structures",
+        "courseCredit": 4
+    },
+    {
+        "courseCode": "SE301",
+        "courseName": "Software Engineering",
+        "courseCredit": 3
+    },
+    {
+        "courseCode": "DB304",
+        "courseName": "Database Systems",
+        "courseCredit": 3
+    },
+    {
+        "courseCode": "OS305",
+        "courseName": "Operating Systems",
+        "courseCredit": 4
+    },
+    {
+        "courseCode": "NW401",
+        "courseName": "Computer Networks",
+        "courseCredit": 3
+    },
+    {
+        "courseCode": "AI402",
+        "courseName": "Introduction to Artificial Intelligence",
+        "courseCredit": 3
+    }
+]
