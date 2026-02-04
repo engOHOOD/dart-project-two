@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:assignment2/dataset.dart';
 import 'package:assignment2/models/course_model.dart';
 import 'package:assignment2/models/student_model.dart';
+import 'package:assignment2/operations/student.dart';
 import 'package:intl/intl.dart';
 
 class AdminView {
@@ -16,6 +17,7 @@ class AdminView {
       input = int.tryParse(stdin.readLineSync()!);
       switch (input) {
         case 1:
+          StudentView().listAllCourses();
           addCourse();
         case 2:
           addStudent();
@@ -59,8 +61,9 @@ class AdminView {
       courseCode: courseCode,
       courseCredit: courseCredit,
     );
+    Dataset.allCourses.add(newCourse);
 
-    print(newCourse);
+    newCourse.toView();
   }
 
   void addStudent() {
@@ -100,7 +103,7 @@ class AdminView {
       status: null,
       gpa: null,
     );
-    Dataset.allUsers.add(newStudent);
+    Dataset.allStudents.add(newStudent);
     print(newStudent);
     newStudent.toView();
   }
@@ -108,7 +111,7 @@ class AdminView {
   // ID Generator
   String setSID() {
     final formatter = NumberFormat("000");
-    return "s${formatter.format(Dataset.allUsers.length + 1)}";
+    return "s${formatter.format(Dataset.allStudents.length + 1)}";
   }
 
   void addGrade() {
@@ -140,21 +143,18 @@ class AdminView {
       }
     } while (true);
 
-    var student = Dataset.allUsers.whereType<StudentModel>().firstWhere(
-      (s) => s.id == id,
-    );
+    var student = Dataset.allStudents.firstWhere((s) => s.id == id);
 
-    for (final e in student.enrollments ?? []) {
-      print(e.course);
-      if (e.course == courseCode) {
-        e.setGrade = grade;
-        print(e.getGrade);
-        var pointe = setPoint(e.getGrade);
-        e.point = pointe;
+    for (final e in student.getGrades ?? []) {
+      print(e["courseCode"]);
+      if (e["courseCode"] == courseCode) {
+        e["grade"] = grade;
+        print(e["grade"]);
+        e["points"] = setPoint(grade);
         print(e);
       }
     }
-    student.gpa = student.claculateGpa(student.enrollments!);
+    student.gpa = student.claculateGpa(student.getGrades!);
     print(student.toJson());
   }
 
@@ -177,11 +177,8 @@ class AdminView {
     print("==============================");
     print("           Students           ");
     print("==============================");
-
-    for (var element in Dataset.allUsers) {
-      if (element.role == "student") {
-        element.toView();
-      }
+    for (var element in Dataset.allStudents) {
+      element.toView();
     }
   }
 }

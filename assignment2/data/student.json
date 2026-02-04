@@ -1,40 +1,44 @@
 [
     {
-        "studentId": "S001",
-        "userId": "U002",
+        "id": "s001",
+        "role": "student",
         "name": "Sara",
+        "email": "sara@tuwaiq.edu",
+        "password": "sara123",
         "status": "Excellent",
-        "gpa": 4.00,
+        "gpa": 4.0,
         "enrollments": [
             {
                 "courseCode": "IT101",
-                "points": 95,
-                "grade": "A"
+                "grade": 95,
+                "points": 4.0
             },
             {
                 "courseCode": "CS202",
-                "points": 88,
-                "grade": "B"
+                "grade": 88,
+                "points": 3.0
             }
         ]
     },
     {
-        "studentId": "S002",
-        "userId": "U003",
+        "id": "s002",
+        "role": "student",
         "name": "Mohammed",
+        "email": "mohammed@tuwaiq.edu",
+        "password": "mohammed123",
         "status": "Very Good",
         "gpa": 4.0,
         "enrollments": [
             {
                 "courseCode": "IT101",
-                "points": 90,
-                "grade": "A"
+                "grade": 90,
+                "points": 4.0
             },
             {
                 "courseCode": "SE301",
-                "points": 85,
-                "grade": "B"
+                "grade": 85,
+                "points": 3.0
             }
         ]
-    }   
+    }
 ]

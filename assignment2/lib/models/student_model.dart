@@ -1,13 +1,11 @@
-import 'dart:io';
-
+import 'package:assignment2/dataset.dart';
 import 'package:assignment2/models/course_model.dart';
-import 'package:assignment2/models/enrollment_model.dart';
 import 'package:assignment2/models/user_model.dart';
 
 class StudentModel extends UserModel {
   String? status;
   double? gpa;
-  List<EnrollmentModel>? enrollments;
+  List<Map<String, dynamic>>? _enrollments;
 
   StudentModel({
     required super.id,
@@ -16,9 +14,11 @@ class StudentModel extends UserModel {
     required super.password,
     required super.role,
     required this.status,
-    this.enrollments,
     required this.gpa,
-  });
+    List<Map<String, dynamic>>? enrollments,
+  }) {
+    _enrollments = enrollments;
+  }
 
   @override
   Map<String, Object?> toJson() {
@@ -30,8 +30,12 @@ class StudentModel extends UserModel {
       "password": password,
       "status": status,
       "gpa": gpa,
-      "enrollments": enrollments?.map((e) => e.toJson()).toList(),
+      "enrollments": _enrollments,
     };
+  }
+
+  List<Map<String, dynamic>>? get getGrades {
+    return _enrollments;
   }
 
   @override
@@ -40,24 +44,37 @@ class StudentModel extends UserModel {
 Name: $name
 Role: $role
 Email: $email
-Status: $status,
-GPA: $gpa,
 """);
-    for (var course in enrollments ?? []) {
-      course.toView();
+    print("Final Academic Report");
+    print("---------------------");
+    for (var course in _enrollments ?? []) {
+      print(
+        "Course Code: ${course["courseCode"]}|Grade:${course["grade"]}|Points:${course["points"]}",
+      );
     }
+    print("---------------------");
+    print("""Total Credits:
+GPA: $gpa
+Status: $status""");
   }
 
-  double claculateGpa(List<EnrollmentModel> e) {
+  double claculateGpa(List<Map<String, dynamic>> e) {
     double point = 0;
-    double grade = 0;
-
+    double credit = 0;
+    double totoalPoint = 0;
+    double totalCredit = 0;
+    double gpa = 0;
     for (var i in e) {
-      grade += i.getGrade!;
-      point += i.point;
+      CourseModel course = Dataset.allCourses.firstWhere(
+        (c) => i["courseCode"] == c.courseCode,
+      );
+      point = i["points"];
+      credit = course.courseCredit.toDouble();
+      totoalPoint=point*credit;
+      totalCredit=credit;
     }
-
-    final gpa = point + grade / e.length;
+    gpa = totoalPoint / totalCredit;
+    print(" = $totoalPoint +  / $totalCredit");
     return gpa;
   }
 }

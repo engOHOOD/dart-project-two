@@ -1,9 +1,7 @@
 import 'dart:io';
 
 import 'package:assignment2/dataset.dart';
-import 'package:assignment2/models/enrollment_model.dart';
-import 'package:assignment2/view/login_view.dart';
-import 'package:path/path.dart';
+import 'package:assignment2/operations/login.dart';
 
 class StudentView {
   void studentHomePage() {
@@ -38,8 +36,8 @@ class StudentView {
       stdout.write("Please enter course code:");
       courseCode = stdin.readLineSync()!;
       if (courseCode.isNotEmpty) {
-        isEnrolled = LoginUI.currentstudent.enrollments!.any(
-          (c) => c.course == courseCode,
+        isEnrolled = LoginUI.currentstudent.getGrades!.any(
+          (c) => c["courseCode"] == courseCode,
         );
         print(isEnrolled);
         if (!isEnrolled) {
@@ -56,9 +54,11 @@ class StudentView {
       }
     } while (true);
 
-    LoginUI.currentstudent.enrollments!.add(
-      EnrollmentModel(grade: 0, point: 0, course: courseCode),
-    );
+    LoginUI.currentstudent.getGrades!.add({
+      "courseCode": courseCode,
+      "grade": 0,
+      "points": 0,
+    });
   }
 
   void listAllCourses() {
@@ -66,8 +66,8 @@ class StudentView {
     print("           Courses           ");
     print("==============================");
 
-    for (var element in Dataset.allCourses) {
-      element.toView();
+    for (var course in Dataset.allCourses) {
+      course.toView();
     }
   }
 }
