@@ -68,6 +68,7 @@ class StudentView {
 
     for (var course in Dataset.allCourses) {
       course.toView();
+      print("--------------------\n");
     }
   }
 }

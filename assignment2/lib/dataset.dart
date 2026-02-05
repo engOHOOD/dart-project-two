@@ -25,9 +25,7 @@ class Dataset {
         ),
       );
 
-      print(allUsers);
     }
-    print(allUsers);
   }
 
   static Future<void> loadStudentDataset() async {
@@ -54,7 +52,6 @@ class Dataset {
     .toList(),
         ),
       );
-      print(allStudents);
     }
   }
 
@@ -70,7 +67,6 @@ class Dataset {
           courseCredit: course["courseCredit"],
         ),
       );
-      print(allCourses);
     }
   }
 }
