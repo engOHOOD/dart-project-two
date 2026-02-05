@@ -138,8 +138,10 @@ class AdminView {
     do {
       stdout.write("Enter student grade: ");
       grade = double.tryParse(stdin.readLineSync()!);
-      if (grade != null) {
+      if (grade != null && (grade <= 100 || grade >= 0)) {
         break;
+      } else {
+        print("Plrease enter valid grade 0-100");
       }
     } while (true);
 
